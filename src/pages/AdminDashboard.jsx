@@ -11,7 +11,7 @@ import {
 import "../styles/admin.css";
 
 function AdminDashboard() {
-  const [rooms, setRooms] = useState([]);
+  const [properties, setProperties] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -23,14 +23,14 @@ function AdminDashboard() {
     async function loadData() {
       try {
         // Load everything at the same time
-        const [roomsResponse, bookingsResponse, usersResponse] =
+        const [propertiesResponse, bookingsResponse, usersResponse] =
           await Promise.all([
-            api.get("/rooms"),
+            api.get("/properties"),
             api.get("/bookings"),
             api.get("/users")
           ]);
 
-        setRooms(roomsResponse.data);
+        setProperties(propertiesResponse.data);
 
         setBookings(
           bookingsResponse.data.sort((a, b) =>
@@ -92,47 +92,47 @@ function AdminDashboard() {
     }
   }
 
-  async function toggleAvailability(room) {
+  async function toggleAvailability(property) {
     try {
-      await api.patch(`/rooms/${room.id}`, {
-        available: !room.available
+      await api.patch(`/properties/${property.id}`, {
+        available: !property.available
       });
 
-      setRooms((previous) =>
+      setProperties((previous) =>
         previous.map((item) =>
-          item.id === room.id
+          item.id === property.id
             ? { ...item, available: !item.available }
             : item
         )
       );
 
       toast.success(
-        room.available
-          ? `"${room.name}" is now hidden from booking.`
-          : `"${room.name}" is now available.`
+        property.available
+          ? `"${property.name}" is now hidden from booking.`
+          : `"${property.name}" is now available.`
       );
     } catch (error) {
       console.log(error);
-      toast.error("Unable to update room.");
+      toast.error("Unable to update property.");
     }
   }
 
-  async function deleteRoom(room) {
-    if (!window.confirm(`Delete "${room.name}"?`)) {
+  async function deleteProperty(property) {
+    if (!window.confirm(`Delete "${property.name}"?`)) {
       return;
     }
 
     try {
-      await api.delete(`/rooms/${room.id}`);
+      await api.delete(`/properties/${property.id}`);
 
-      setRooms((previous) =>
-        previous.filter((item) => item.id !== room.id)
+      setProperties((previous) =>
+        previous.filter((item) => item.id !== property.id)
       );
 
-      toast.success("Room deleted.");
+      toast.success("Property deleted.");
     } catch (error) {
       console.log(error);
-      toast.error("Unable to delete room.");
+      toast.error("Unable to delete property.");
     }
   }
 
@@ -152,16 +152,16 @@ function AdminDashboard() {
           <h1>Dashboard</h1>
         </div>
 
-        <Link to="/add-room" className="admin-add">
-          + Add New Room
+        <Link to="/add-property" className="admin-add">
+          + Add New Property
         </Link>
       </div>
 
       <div className="stat-grid">
         <div className="stat-card">
-          <span>🏨</span>
-          <strong>{rooms.length}</strong>
-          <p>Total Rooms</p>
+          <span>🏢</span>
+          <strong>{properties.length}</strong>
+          <p>Total Properties</p>
         </div>
 
         <div className="stat-card">
@@ -198,10 +198,10 @@ function AdminDashboard() {
         </button>
 
         <button
-          className={activeTab === "rooms" ? "active" : ""}
-          onClick={() => setActiveTab("rooms")}
+          className={activeTab === "properties" ? "active" : ""}
+          onClick={() => setActiveTab("properties")}
         >
-          Rooms ({rooms.length})
+          Properties ({properties.length})
         </button>
 
         <button
@@ -235,9 +235,9 @@ function AdminDashboard() {
                 <thead>
                   <tr>
                     <th>Booking ID</th>
-                    <th>Guest</th>
-                    <th>Room</th>
-                    <th>Stay</th>
+                    <th>Tenant</th>
+                    <th>Property</th>
+                    <th>Lease</th>
                     <th>Payment</th>
                     <th>Status</th>
                     <th>Action</th>
@@ -255,14 +255,14 @@ function AdminDashboard() {
                         )}
                       </td>
                       <td>
-                        {booking.roomName}
-                        <small>{booking.hotel}</small>
+                        {booking.propertyName}
+                        <small>{booking.agency}</small>
                       </td>
                       <td>
                         {formatDate(booking.checkIn)} →{" "}
                         {formatDate(booking.checkOut)}
                         <small>
-                          {booking.nights} night(s), {booking.guests} guest(s)
+                          {booking.months} month(s), {booking.tenants} tenant(s)
                         </small>
                       </td>
                       <td>
@@ -293,44 +293,44 @@ function AdminDashboard() {
         </div>
       )}
 
-      {activeTab === "rooms" && (
+      {activeTab === "properties" && (
         <div className="admin-card">
           <div className="table-wrap">
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>Room</th>
+                  <th>Property</th>
                   <th>Location</th>
                   <th>Category</th>
-                  <th>Price / night</th>
+                  <th>Price / month</th>
                   <th>Available</th>
                   <th>Actions</th>
                 </tr>
               </thead>
 
               <tbody>
-                {rooms.map((room) => (
-                  <tr key={room.id}>
+                {properties.map((property) => (
+                  <tr key={property.id}>
                     <td>
-                      {room.name}
-                      <small>{room.hotel}</small>
+                      {property.name}
+                      <small>{property.agency}</small>
                     </td>
-                    <td>{room.location}</td>
-                    <td>{room.category}</td>
-                    <td>{formatINR(room.price)}</td>
+                    <td>{property.location}</td>
+                    <td>{property.category}</td>
+                    <td>{formatINR(property.price)}</td>
                     <td>
                       <button
                         className={
-                          room.available ? "toggle on" : "toggle off"
+                          property.available ? "toggle on" : "toggle off"
                         }
-                        onClick={() => toggleAvailability(room)}
+                        onClick={() => toggleAvailability(property)}
                       >
-                        {room.available ? "Available" : "Unavailable"}
+                        {property.available ? "Available" : "Unavailable"}
                       </button>
                     </td>
                     <td className="action-cell">
                       <Link
-                        to={`/edit-room/${room.id}`}
+                        to={`/edit-property/${property.id}`}
                         className="row-btn"
                       >
                         Edit
@@ -338,7 +338,7 @@ function AdminDashboard() {
 
                       <button
                         className="row-btn danger"
-                        onClick={() => deleteRoom(room)}
+                        onClick={() => deleteProperty(property)}
                       >
                         Delete
                       </button>

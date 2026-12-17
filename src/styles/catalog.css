@@ -1,4 +1,4 @@
-/* Day 8 - Catalog: Room Cards, Filters, Pills */
+/* Day 8 - Catalog: Property Cards, Filters, Pills */
 
 .catalog-hero {
   display: flex;
@@ -127,13 +127,13 @@
   cursor: pointer;
 }
 
-.rooms-grid {
+.properties-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 25px;
 }
 
-.room-card {
+.property-card {
   overflow: hidden;
   background: white;
   border-radius: 14px;
@@ -141,23 +141,23 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.room-card:hover {
+.property-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
 
-.room-media {
+.property-media {
   position: relative;
 }
 
-.room-media img {
+.property-media img {
   display: block;
   width: 100%;
   height: 200px;
   object-fit: cover;
 }
 
-.room-badge {
+.property-badge {
   position: absolute;
   top: 12px;
   left: 12px;
@@ -169,7 +169,7 @@
   font-weight: bold;
 }
 
-.room-discount {
+.property-discount {
   position: absolute;
   bottom: 12px;
   left: 12px;
@@ -195,63 +195,63 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
-.room-body {
+.property-body {
   padding: 16px;
 }
 
-.room-meta-top {
+.property-meta-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
 }
 
-.room-hotel {
+.property-agency {
   color: #2563eb;
   font-weight: bold;
   font-size: 13px;
 }
 
-.room-title {
+.property-title {
   margin: 8px 0 6px;
   font-size: 18px;
 }
 
-.room-title a {
+.property-title a {
   color: #0f172a;
   text-decoration: none;
 }
 
-.room-info {
+.property-info {
   margin: 0 0 10px;
   color: #64748b;
   font-size: 13px;
 }
 
-.room-price-row {
+.property-price-row {
   display: flex;
   align-items: baseline;
   gap: 8px;
   margin-bottom: 12px;
 }
 
-.room-price {
+.property-price {
   font-size: 22px;
   font-weight: bold;
   color: #0f172a;
 }
 
-.room-old-price {
+.property-old-price {
   color: #94a3b8;
   text-decoration: line-through;
 }
 
-.room-night {
+.property-month {
   color: #64748b;
   font-size: 13px;
 }
 
-.room-actions {
+.property-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
@@ -288,7 +288,7 @@
   background: #15803d;
 }
 
-.room-sold-out {
+.property-sold-out {
   margin: 0;
   padding: 10px;
   border-radius: 8px;
@@ -298,7 +298,7 @@
   font-weight: bold;
 }
 
-.room-secondary {
+.property-secondary {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -306,7 +306,7 @@
   font-size: 14px;
 }
 
-.room-secondary a {
+.property-secondary a {
   color: #2563eb;
   text-decoration: none;
 }

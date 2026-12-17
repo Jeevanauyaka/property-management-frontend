@@ -1,53 +1,38 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { tomorrowString } from "../utils/dates";
 
-// Load the saved cart when the app starts
-function loadCart() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("cart"));
-
-    if (saved && Array.isArray(saved.items)) {
-      return { items: saved.items, coupon: saved.coupon || "" };
-    }
-  } catch {
-    // ignore broken data
-  }
-
-  return { items: [], coupon: "" };
-}
-
 const cartSlice = createSlice({
   name: "cart",
-  initialState: loadCart(),
+  initialState: { items: [], coupon: "" },
   reducers: {
-    // payload: a room (optionally with checkIn, nights, guests)
+    // payload: a property (optionally with checkIn, months, tenants)
     addToCart: (state, action) => {
-      const room = action.payload;
+      const property = action.payload;
 
-      const exists = state.items.some((item) => item.id === room.id);
+      const exists = state.items.some((item) => item.id === property.id);
 
       if (exists) {
         return;
       }
 
       state.items.push({
-        id: room.id,
-        name: room.name,
-        hotel: room.hotel,
-        location: room.location,
-        image: room.image,
-        price: room.price,
-        capacity: room.capacity,
-        checkIn: room.checkIn || tomorrowString(),
-        nights: room.nights || 1,
-        guests: room.guests || 1
+        id: property.id,
+        name: property.name,
+        agency: property.agency,
+        location: property.location,
+        image: property.image,
+        price: property.price,
+        capacity: property.capacity,
+        checkIn: property.checkIn || tomorrowString(),
+        months: property.months || 1,
+        tenants: property.tenants || 1
       });
     },
 
-    // payload: { id, checkIn?, nights?, guests? }
+    // payload: { id, checkIn?, months?, tenants? }
     updateStay: (state, action) => {
       const { id, ...changes } = action.payload;
-      const item = state.items.find((room) => room.id === id);
+      const item = state.items.find((property) => property.id === id);
 
       if (item) {
         Object.assign(item, changes);
@@ -64,6 +49,8 @@ const cartSlice = createSlice({
       state.coupon = action.payload;
     },
 
+    setCart: (state, action) => action.payload,
+
     clearCart: (state) => {
       state.items = [];
       state.coupon = "";
@@ -76,6 +63,7 @@ export const {
   updateStay,
   removeFromCart,
   applyCoupon,
+  setCart,
   clearCart
 } = cartSlice.actions;
 

@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
-import favoritesReducer from "../features/favoritesSlice";
-import cartReducer from "../features/cartSlice";
+import api from "../services/api";
+import favoritesReducer, { setFavorites } from "../features/favoritesSlice";
+import cartReducer, { setCart } from "../features/cartSlice";
 
 export const store = configureStore({
   reducer: {
@@ -9,14 +10,26 @@ export const store = configureStore({
   }
 });
 
-// Save favorites and cart to localStorage every time the store changes
-store.subscribe(() => {
-  const state = store.getState();
+// Load cart and favorites from db.json, then save every change back
+export async function loadSaved() {
+  const { data } = await api.get("/saved");
+  store.dispatch(setFavorites(data.favorites || []));
+  store.dispatch(setCart(data.cart || { items: [], coupon: "" }));
 
-  localStorage.setItem(
-    "favorites",
-    JSON.stringify(state.favorites.items)
-  );
+  let last = store.getState();
+  let queue = Promise.resolve();
 
-  localStorage.setItem("cart", JSON.stringify(state.cart));
-});
+  store.subscribe(() => {
+    const state = store.getState();
+    if (state === last) return;
+    last = state;
+
+    // one request at a time, so an older save never overwrites a newer one
+    queue = queue
+      .then(() => api.put("/saved", {
+        favorites: state.favorites.items,
+        cart: state.cart
+      }))
+      .catch(() => console.error("Could not save to db.json"));
+  });
+}

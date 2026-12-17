@@ -48,8 +48,8 @@ function BookingSuccess() {
       <div className="empty-box">
         <h2>Booking not found</h2>
         <p>We could not find the details for #{reservationId}.</p>
-        <Link to="/rooms" className="primary-link">
-          Back to Rooms
+        <Link to="/properties" className="primary-link">
+          Back to Properties
         </Link>
       </div>
     );
@@ -64,7 +64,7 @@ function BookingSuccess() {
         <div className="success-icon">✓</div>
         <h1>Booking Confirmed!</h1>
         <p>
-          Thank you for booking with StayEase. A confirmation has been
+          Thank you for booking with PropEase. A confirmation has been
           sent to {first.guestEmail || user.email}.
         </p>
 
@@ -77,27 +77,27 @@ function BookingSuccess() {
 
       <div className="success-grid">
         <div className="info-card">
-          <h3>👤 Guest Details</h3>
+          <h3>👤 Tenant Details</h3>
           <p><strong>{first.guestName}</strong></p>
           <p>{first.guestEmail}</p>
           <p>+91 {first.guestPhone}</p>
-          <p className="muted">Please carry a valid photo ID at check-in.</p>
+          <p className="muted">Please carry a valid photo ID at move-in.</p>
         </div>
 
         <div className="info-card">
-          <h3>🏨 Your Stay ({group.bookings.length})</h3>
+          <h3>🏢 Your Lease ({group.bookings.length})</h3>
 
           {group.bookings.map((booking) => (
             <div key={booking.id} className="receipt-row">
-              <img src={booking.image} alt={booking.roomName} />
+              <img src={booking.image} alt={booking.propertyName} />
 
               <div>
-                <h4>{booking.roomName}</h4>
-                <p>{booking.hotel} • {booking.location}</p>
+                <h4>{booking.propertyName}</h4>
+                <p>{booking.agency} • {booking.location}</p>
                 <p>
                   {formatDate(booking.checkIn)} → {formatDate(booking.checkOut)}
                 </p>
-                <p>{booking.nights} night(s) • {booking.guests} guest(s)</p>
+                <p>{booking.months} month(s) • {booking.tenants} tenant(s)</p>
               </div>
 
               <strong>{formatINR(booking.totalPrice)}</strong>
@@ -107,7 +107,7 @@ function BookingSuccess() {
           <hr />
 
           <div className="summary-row">
-            <span>Room charges</span>
+            <span>Property charges</span>
             <span>{formatINR(totals.subtotal)}</span>
           </div>
 
@@ -138,7 +138,7 @@ function BookingSuccess() {
         <Link to="/my-bookings" className="primary-link">
           View My Bookings
         </Link>
-        <Link to="/rooms" className="secondary-link">
+        <Link to="/properties" className="secondary-link">
           Continue Browsing
         </Link>
       </div>

@@ -4,9 +4,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import api from "../services/api";
 import { getUser } from "../services/auth";
-import { isRoomFree } from "../services/bookingService";
+import { isPropertyFree } from "../services/bookingService";
 import { clearCart } from "../features/cartSlice";
-import { addDays, todayString } from "../utils/dates";
+import { addMonths, todayString } from "../utils/dates";
 import {
   COUPONS,
   TAX_PERCENT,
@@ -21,7 +21,7 @@ function Checkout() {
   const location = useLocation();
   const user = getUser();
 
-  // "Book Now" sends one room in the navigation state,
+  // "Book Now" sends one property in the navigation state,
   // otherwise we book everything in the cart
   const directItem = location.state?.directItem;
   const cartItems = useSelector((state) => state.cart.items);
@@ -31,7 +31,7 @@ function Checkout() {
   const discountPercent = directItem ? 0 : COUPONS[coupon] || 0;
   const totals = calculateTotals(items, discountPercent);
 
-  const [guest, setGuest] = useState({
+  const [tenant, setGuest] = useState({
     fullName: user?.name || "",
     phone: "",
     email: user?.email || ""
@@ -54,7 +54,7 @@ function Checkout() {
   const [processingStep, setProcessingStep] = useState("");
 
   function handleGuestChange(e) {
-    setGuest({ ...guest, [e.target.name]: e.target.value });
+    setGuest({ ...tenant, [e.target.name]: e.target.value });
   }
 
   function handleCardNumber(e) {
@@ -76,15 +76,15 @@ function Checkout() {
 
   // Returns an error message, or "" when everything is valid
   function validate() {
-    if (!guest.fullName.trim() || !guest.email.trim()) {
-      return "Please fill in all guest details.";
+    if (!tenant.fullName.trim() || !tenant.email.trim()) {
+      return "Please fill in all tenant details.";
     }
 
     if (items.some((item) => item.checkIn < todayString())) {
-      return "A check-in date is in the past. Please update your dates.";
+      return "A move-in date is in the past. Please update your dates.";
     }
 
-    if (guest.phone.length !== 10) {
+    if (tenant.phone.length !== 10) {
       return "Please enter a valid 10-digit mobile number.";
     }
 
@@ -124,7 +124,7 @@ function Checkout() {
       return `Net Banking (${bank})`;
     }
 
-    return "Pay at Hotel";
+    return "Pay at Agency";
   }
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -143,11 +143,11 @@ function Checkout() {
 
     try {
       // 1. Check availability again - somebody may have booked meanwhile
-      setProcessingStep("Checking room availability...");
+      setProcessingStep("Checking property availability...");
 
       for (const item of items) {
-        const checkOut = addDays(item.checkIn, item.nights);
-        const free = await isRoomFree(item.id, item.checkIn, checkOut);
+        const checkOut = addMonths(item.checkIn, item.months);
+        const free = await isPropertyFree(item.id, item.checkIn, checkOut);
 
         if (!free) {
           toast.error(
@@ -165,7 +165,7 @@ function Checkout() {
       setProcessingStep("Authorizing transaction...");
       await wait(800);
 
-      // 3. Save one booking per room, all sharing a reservationId
+      // 3. Save one booking per property, all sharing a reservationId
       setProcessingStep("Confirming your booking...");
 
       const reservationId = `HB-${Date.now().toString().slice(-6)}-${Math.floor(
@@ -177,27 +177,27 @@ function Checkout() {
       for (const item of items) {
         await api.post("/bookings", {
           reservationId,
-          roomId: item.id,
-          roomName: item.name,
-          hotel: item.hotel,
+          propertyId: item.id,
+          propertyName: item.name,
+          agency: item.agency,
           location: item.location,
           image: item.image,
           userId: user.id,
           userName: user.name,
-          guestName: guest.fullName.trim(),
-          guestPhone: guest.phone,
-          guestEmail: guest.email.trim(),
+          guestName: tenant.fullName.trim(),
+          guestPhone: tenant.phone,
+          guestEmail: tenant.email.trim(),
           checkIn: item.checkIn,
-          checkOut: addDays(item.checkIn, item.nights),
-          guests: item.guests,
-          nights: item.nights,
+          checkOut: addMonths(item.checkIn, item.months),
+          tenants: item.tenants,
+          months: item.months,
           pricePerNight: item.price,
-          totalPrice: item.price * item.nights,
+          totalPrice: item.price * item.months,
           discountPercent,
           taxPercent: TAX_PERCENT,
           paymentMethod: paymentLabel,
           paymentStatus:
-            paymentMethod === "cod" ? "Pay at hotel" : "Paid",
+            paymentMethod === "cod" ? "Pay at agency" : "Paid",
           status: "confirmed",
           createdAt: new Date().toISOString()
         });
@@ -222,9 +222,9 @@ function Checkout() {
     return (
       <div className="empty-box">
         <h2>Nothing to check out</h2>
-        <p>Select a room or add rooms to your cart first.</p>
-        <Link to="/rooms" className="primary-link">
-          Explore Rooms
+        <p>Select a property or add properties to your cart first.</p>
+        <Link to="/properties" className="primary-link">
+          Explore Properties
         </Link>
       </div>
     );
@@ -248,14 +248,14 @@ function Checkout() {
       <form onSubmit={handlePlaceBooking} className="checkout-layout">
         <div className="checkout-main">
           <div className="checkout-card">
-            <h2><span className="step">1</span> Guest Details</h2>
+            <h2><span className="step">1</span> Tenant Details</h2>
 
             <div className="form-grid">
               <div className="full">
                 <label>Full Name *</label>
                 <input
                   name="fullName"
-                  value={guest.fullName}
+                  value={tenant.fullName}
                   onChange={handleGuestChange}
                   placeholder="Name as on your ID"
                   required
@@ -267,10 +267,10 @@ function Checkout() {
                 <input
                   name="phone"
                   maxLength="10"
-                  value={guest.phone}
+                  value={tenant.phone}
                   onChange={(e) =>
                     setGuest({
-                      ...guest,
+                      ...tenant,
                       phone: e.target.value.replace(/\D/g, "")
                     })
                   }
@@ -284,7 +284,7 @@ function Checkout() {
                 <input
                   type="email"
                   name="email"
-                  value={guest.email}
+                  value={tenant.email}
                   onChange={handleGuestChange}
                   required
                 />
@@ -300,7 +300,7 @@ function Checkout() {
                 ["card", "💳 Card"],
                 ["upi", "⚡ UPI"],
                 ["netbanking", "🏦 Net Banking"],
-                ["cod", "🏨 Pay at Hotel"]
+                ["cod", "🏢 Pay at Agency"]
               ].map(([value, label]) => (
                 <button
                   key={value}
@@ -413,8 +413,8 @@ function Checkout() {
 
             {paymentMethod === "cod" && (
               <div className="info-box">
-                🏨 Pay the full amount at the hotel reception when you
-                check in. Your room is confirmed now.
+                🏢 Pay the full amount at the agency reception when you
+                check in. Your property is confirmed now.
               </div>
             )}
 
@@ -427,7 +427,7 @@ function Checkout() {
 
         <div className="checkout-sidebar">
           <div className="summary-card">
-            <h2>Your Stay ({items.length})</h2>
+            <h2>Your Lease ({items.length})</h2>
 
             {items.map((item) => (
               <div key={item.id} className="checkout-item">
@@ -435,21 +435,21 @@ function Checkout() {
 
                 <div>
                   <h4>{item.name}</h4>
-                  <p>{item.hotel}</p>
+                  <p>{item.agency}</p>
                   <p>
-                    {item.checkIn} → {addDays(item.checkIn, item.nights)}
+                    {item.checkIn} → {addMonths(item.checkIn, item.months)}
                   </p>
-                  <p>{item.nights} night(s) • {item.guests} guest(s)</p>
+                  <p>{item.months} month(s) • {item.tenants} tenant(s)</p>
                 </div>
 
-                <strong>{formatINR(item.price * item.nights)}</strong>
+                <strong>{formatINR(item.price * item.months)}</strong>
               </div>
             ))}
 
             <hr />
 
             <div className="summary-row">
-              <span>Room charges</span>
+              <span>Property charges</span>
               <span>{formatINR(totals.subtotal)}</span>
             </div>
 

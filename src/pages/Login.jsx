@@ -10,9 +10,9 @@ function Login() {
   const location = useLocation();
 
   // If the user was sent here by a protected page, go back there after login
-  // (we also restore the page state, for example a room chosen with Book Now)
+  // (we also restore the page state, for example a property chosen with Book Now)
   const from = location.state?.from;
-  // Admins land on the dashboard, other users on the rooms page
+  // Admins land on the dashboard, other users on the properties page
   const redirectTo = from?.pathname || null;
 
   const [form, setForm] = useState({
@@ -46,7 +46,7 @@ function Login() {
 
       const user = response.data[0];
 
-      // Never store the password in localStorage
+      // Never keep the password in the session
       saveUser({
         id: user.id,
         name: user.name,
@@ -57,7 +57,7 @@ function Login() {
       toast.success(`Welcome back, ${user.name}!`);
 
       navigate(
-        redirectTo || (user.role === "admin" ? "/admin" : "/rooms"),
+        redirectTo || (user.role === "admin" ? "/admin" : "/properties"),
         { replace: true, state: from?.state }
       );
     } catch (error) {

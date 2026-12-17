@@ -22,21 +22,22 @@ export function addDays(dateString, days) {
   return local.toISOString().split("T")[0];
 }
 
-// Tomorrow's date - the default check-in for rooms added to the cart
+// Tomorrow's date - the default move-in for properties added to the cart
 export function tomorrowString() {
   return addDays(todayString(), 1);
 }
 
-// Number of nights between check-in and check-out
+// Number of months between move-in and move-out
 export function calculateNights(checkIn, checkOut) {
   if (!checkIn || !checkOut) {
     return 0;
   }
 
-  const oneDay = 1000 * 60 * 60 * 24;
-  const difference = new Date(checkOut) - new Date(checkIn);
+  // Any part of a month is charged as a full month
+  let months = 0;
+  while (addMonths(checkIn, months) < checkOut) months++;
 
-  return Math.max(0, Math.round(difference / oneDay));
+  return months;
 }
 
 // Two stays overlap when each starts before the other one ends.
@@ -52,4 +53,12 @@ export function formatDate(dateString) {
     month: "short",
     year: "numeric"
   });
+}
+
+// Add months to a "YYYY-MM-DD" date (31 Jan + 1 month gives the end of Feb)
+export function addMonths(dateString, months) {
+  const [y, m, d] = dateString.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(y, m - 1 + months + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + months, Math.min(d, lastDay)))
+    .toISOString().split("T")[0];
 }

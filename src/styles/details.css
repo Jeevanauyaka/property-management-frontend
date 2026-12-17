@@ -1,4 +1,4 @@
-/* Day 9 - Room Details */
+/* Day 9 - Property Details */
 
 .breadcrumbs {
   margin-bottom: 15px;
@@ -40,7 +40,7 @@
   align-items: center;
 }
 
-.details-hotel {
+.details-agency {
   color: #2563eb;
   font-weight: bold;
 }
@@ -71,7 +71,7 @@
   text-decoration: line-through;
 }
 
-.details-price .per-night,
+.details-price .per-month,
 .details-price small {
   color: #64748b;
 }
@@ -90,7 +90,7 @@
   color: #475569;
 }
 
-.stay-picker {
+.lease-picker {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 14px;
@@ -99,7 +99,7 @@
   background: #f8fafc;
 }
 
-.stay-picker label,
+.lease-picker label,
 .cart-controls label {
   display: block;
   margin-bottom: 6px;
@@ -108,7 +108,7 @@
   color: #475569;
 }
 
-.stay-picker input[type="date"],
+.lease-picker input[type="date"],
 .cart-controls input[type="date"] {
   width: 100%;
   box-sizing: border-box;
@@ -140,7 +140,7 @@
   font-weight: bold;
 }
 
-.stay-summary {
+.lease-summary {
   color: #475569;
   font-size: 14px;
 }
@@ -213,7 +213,7 @@
     grid-template-columns: 1fr;
   }
 
-  .stay-picker {
+  .lease-picker {
     grid-template-columns: 1fr;
   }
 }

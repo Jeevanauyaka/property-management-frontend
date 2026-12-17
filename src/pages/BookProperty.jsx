@@ -5,38 +5,38 @@ import api from "../services/api";
 import { calculateNights, todayString } from "../utils/dates";
 import "../styles/booking.css";
 
-function BookRoom() {
+function BookProperty() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const [room, setRoom] = useState(null);
+  const [property, setProperty] = useState(null);
 
   const [form, setForm] = useState({
     checkIn: "",
     checkOut: "",
-    guests: 1
+    tenants: 1
   });
 
   useEffect(() => {
-    async function getRoom() {
+    async function getProperty() {
       try {
-        const response = await api.get(`/rooms/${id}`);
+        const response = await api.get(`/properties/${id}`);
 
         if (!response.data.available) {
-          toast.error("This room is not available for booking.");
-          navigate("/rooms");
+          toast.error("This property is not available for booking.");
+          navigate("/properties");
           return;
         }
 
-        setRoom(response.data);
+        setProperty(response.data);
       } catch (error) {
-        console.log("Error fetching room:", error);
-        toast.error("Room not found.");
-        navigate("/rooms");
+        console.log("Error fetching property:", error);
+        toast.error("Property not found.");
+        navigate("/properties");
       }
     }
 
-    getRoom();
+    getProperty();
   }, [id, navigate]);
 
   function handleChange(e) {
@@ -48,24 +48,24 @@ function BookRoom() {
     });
   }
 
-  if (!room) {
-    return <h2>Loading room...</h2>;
+  if (!property) {
+    return <h2>Loading property...</h2>;
   }
 
   // Calculated on every render, so the summary updates instantly
-  const nights = calculateNights(form.checkIn, form.checkOut);
-  const totalPrice = nights * room.price;
+  const months = calculateNights(form.checkIn, form.checkOut);
+  const totalPrice = months * property.price;
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (nights < 1) {
-      toast.error("Check-out date must be after check-in date.");
+    if (months < 1) {
+      toast.error("Move-out date must be after move-in date.");
       return;
     }
 
-    if (Number(form.guests) > room.capacity) {
-      toast.error(`This room allows a maximum of ${room.capacity} guests.`);
+    if (Number(form.tenants) > property.capacity) {
+      toast.error(`This property allows a maximum of ${property.capacity} tenants.`);
       return;
     }
 
@@ -73,10 +73,10 @@ function BookRoom() {
     navigate("/checkout", {
       state: {
         directItem: {
-          ...room,
+          ...property,
           checkIn: form.checkIn,
-          nights,
-          guests: Number(form.guests)
+          months,
+          tenants: Number(form.tenants)
         }
       }
     });
@@ -84,19 +84,19 @@ function BookRoom() {
 
   return (
     <div className="booking-container">
-      <div className="booking-room">
-        <img src={room.image} alt={room.name} />
+      <div className="booking-property">
+        <img src={property.image} alt={property.name} />
 
-        <h2>{room.name}</h2>
-        <p>{room.hotel} - {room.location}</p>
-        <p>₹ {room.price} / night</p>
-        <p>Maximum guests: {room.capacity}</p>
+        <h2>{property.name}</h2>
+        <p>{property.agency} - {property.location}</p>
+        <p>₹ {property.price} / month</p>
+        <p>Maximum tenants: {property.capacity}</p>
       </div>
 
       <form className="booking-form" onSubmit={handleSubmit}>
-        <h2>Book This Room</h2>
+        <h2>Book This Property</h2>
 
-        <label>Check-in Date</label>
+        <label>Move-in Date</label>
         <input
           type="date"
           name="checkIn"
@@ -106,7 +106,7 @@ function BookRoom() {
           required
         />
 
-        <label>Check-out Date</label>
+        <label>Move-out Date</label>
         <input
           type="date"
           name="checkOut"
@@ -116,20 +116,20 @@ function BookRoom() {
           required
         />
 
-        <label>Number of Guests</label>
+        <label>Number of Tenants</label>
         <input
           type="number"
-          name="guests"
+          name="tenants"
           min="1"
-          max={room.capacity}
-          value={form.guests}
+          max={property.capacity}
+          value={form.tenants}
           onChange={handleChange}
           required
         />
 
         <div className="price-summary">
           <p>
-            ₹ {room.price} x {nights} night(s)
+            ₹ {property.price} x {months} month(s)
           </p>
           <h3>Total: ₹ {totalPrice}</h3>
         </div>
@@ -140,4 +140,4 @@ function BookRoom() {
   );
 }
 
-export default BookRoom;
+export default BookProperty;

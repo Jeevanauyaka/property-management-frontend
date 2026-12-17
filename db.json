@@ -9,182 +9,228 @@
     },
     {
       "id": "2",
-      "name": "Hotel Admin",
-      "email": "admin@hotel.com",
+      "name": "Property Admin",
+      "email": "admin@property.com",
       "password": "admin123",
       "role": "admin"
+    },
+    {
+      "name": "teja",
+      "email": "teja@gmail.com",
+      "password": "admin123",
+      "role": "user",
+      "id": "VAQAJiCgo_c"
     }
   ],
-  "rooms": [
+  "properties": [
     {
       "id": "1",
-      "name": "Deluxe Room",
-      "hotel": "Grand Palace Hotel",
+      "name": "2 BHK Apartment",
       "location": "Hyderabad",
-      "category": "Deluxe",
-      "price": 2500,
+      "category": "Apartment",
+      "price": 20000,
       "rating": 4.5,
       "image": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80",
-      "description": "A comfortable deluxe room with a beautiful interior and modern facilities.",
+      "description": "A well maintained 2 bhk apartment with good ventilation, water supply and security.",
       "capacity": 2,
       "available": true,
       "amenities": [
-        "Free Wi-Fi",
-        "Air Conditioning",
-        "Television"
+        "Parking",
+        "24x7 Water",
+        "Security"
       ],
       "badge": "Trending",
-      "originalPrice": 3400,
-      "reviewsCount": 128
+      "originalPrice": 27200,
+      "reviewsCount": 128,
+      "agency": "Grand Palace Agency"
     },
     {
       "id": "2",
-      "name": "Luxury Suite",
-      "hotel": "Royal Comfort Hotel",
+      "name": "Luxury House",
       "location": "Visakhapatnam",
-      "category": "Suite",
-      "price": 4500,
+      "category": "House",
+      "price": 36000,
       "rating": 4.8,
       "image": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
-      "description": "A spacious luxury suite with premium facilities and elegant furniture.",
+      "description": "A well maintained luxury house with good ventilation, water supply and security.",
       "capacity": 3,
       "available": true,
       "amenities": [
-        "Free Wi-Fi",
-        "Swimming Pool",
-        "Room Service"
+        "Parking",
+        "24x7 Water",
+        "Security"
       ],
       "badge": "Luxury",
-      "originalPrice": 6200,
-      "reviewsCount": 184
+      "originalPrice": 49600,
+      "reviewsCount": 184,
+      "agency": "Royal Comfort Agency"
     },
     {
       "id": "3",
-      "name": "Standard Room",
-      "hotel": "City Stay Hotel",
+      "name": "1 BHK Apartment",
       "location": "Hyderabad",
-      "category": "Standard",
-      "price": 1800,
+      "category": "Apartment",
+      "price": 14400,
       "rating": 4.2,
       "image": "https://images.unsplash.com/photo-1631049421450-348ccd7f8949?auto=format&fit=crop&w=800&q=80",
-      "description": "An affordable and comfortable room for a pleasant stay.",
+      "description": "A well maintained 1 bhk apartment with good ventilation, water supply and security.",
       "capacity": 2,
       "available": true,
       "amenities": [
-        "Free Wi-Fi",
-        "Air Conditioning",
-        "Television"
+        "Parking",
+        "24x7 Water",
+        "Security"
       ],
-      "originalPrice": 2400,
-      "reviewsCount": 76
+      "originalPrice": 19200,
+      "reviewsCount": 76,
+      "agency": "City Lease Agency"
     },
     {
       "id": "4",
-      "name": "Presidential Suite",
-      "hotel": "Taj Heritage Palace",
+      "name": "Premium Independent House",
       "location": "Hyderabad",
-      "category": "Suite",
-      "price": 9500,
-      "originalPrice": 12500,
+      "category": "House",
+      "price": 76000,
+      "originalPrice": 100000,
       "rating": 4.9,
       "reviewsCount": 210,
       "capacity": 4,
       "available": true,
       "image": "https://images.unsplash.com/photo-1702255489644-392758161f1f?auto=format&fit=crop&w=800&q=80",
-      "description": "An iconic presidential suite with a private lounge, panoramic city views and a personal butler.",
+      "description": "A well maintained premium independent house with good ventilation, water supply and security.",
       "amenities": [
-        "Free Wi-Fi",
-        "Swimming Pool",
-        "Room Service",
-        "Private Lounge"
+        "Parking",
+        "24x7 Water",
+        "Security"
       ],
-      "badge": "Luxury"
+      "badge": "Luxury",
+      "agency": "Taj Heritage Palace"
     },
     {
       "id": "5",
-      "name": "Sea View Deluxe",
-      "hotel": "Ocean Breeze Resort",
+      "name": "Sea View Villa",
       "location": "Visakhapatnam",
-      "category": "Deluxe",
-      "price": 3800,
-      "originalPrice": 5200,
+      "category": "Villa",
+      "price": 30400,
+      "originalPrice": 41600,
       "rating": 4.6,
       "reviewsCount": 167,
       "capacity": 3,
       "available": true,
       "image": "https://images.unsplash.com/photo-1582582621959-48d27397dc69?auto=format&fit=crop&w=800&q=80",
-      "description": "Wake up to the sea. A bright deluxe room with a private balcony facing the beach.",
+      "description": "A well maintained sea view villa with good ventilation, water supply and security.",
       "amenities": [
-        "Free Wi-Fi",
-        "Air Conditioning",
-        "Sea View Balcony",
-        "Breakfast Included"
+        "Parking",
+        "24x7 Water",
+        "Security"
       ],
-      "badge": "Best Seller"
+      "badge": "Best Seller",
+      "agency": "Ocean Breeze Resort"
     },
     {
       "id": "6",
-      "name": "Budget Single Room",
-      "hotel": "Comfort Inn",
+      "name": "Studio Flat",
       "location": "Vijayawada",
-      "category": "Standard",
-      "price": 1200,
-      "originalPrice": 1600,
-      "rating": 4.0,
+      "category": "Apartment",
+      "price": 9600,
+      "originalPrice": 12800,
+      "rating": 4,
       "reviewsCount": 89,
       "capacity": 1,
       "available": true,
       "image": "https://images.unsplash.com/photo-1552858725-2758b5fb1286?auto=format&fit=crop&w=800&q=80",
-      "description": "A clean and simple single room, ideal for solo travellers and short business trips.",
+      "description": "A well maintained studio flat with good ventilation, water supply and security.",
       "amenities": [
-        "Free Wi-Fi",
-        "Air Conditioning",
-        "Television"
-      ]
+        "Parking",
+        "24x7 Water",
+        "Security"
+      ],
+      "agency": "Comfort Inn"
     },
     {
       "id": "7",
-      "name": "Family Suite",
-      "hotel": "Green Valley Hotel",
+      "name": "Family House",
       "location": "Tirupati",
-      "category": "Suite",
-      "price": 5200,
-      "originalPrice": 6900,
+      "category": "House",
+      "price": 41600,
+      "originalPrice": 55200,
       "rating": 4.7,
       "reviewsCount": 134,
       "capacity": 5,
       "available": true,
       "image": "https://images.unsplash.com/photo-1680210851458-b7dc5685e06e?auto=format&fit=crop&w=800&q=80",
-      "description": "A spacious two-bedroom suite designed for families, close to the temple town centre.",
+      "description": "A well maintained family house with good ventilation, water supply and security.",
       "amenities": [
-        "Free Wi-Fi",
-        "Kids Play Area",
-        "Room Service",
-        "Breakfast Included"
+        "Parking",
+        "24x7 Water",
+        "Security"
       ],
-      "badge": "Family Pick"
+      "badge": "Family Pick",
+      "agency": "Green Valley Agency"
     },
     {
       "id": "8",
-      "name": "Executive Room",
-      "hotel": "City Stay Hotel",
+      "name": "Gated Community Villa",
       "location": "Hyderabad",
-      "category": "Deluxe",
-      "price": 3200,
-      "originalPrice": 4100,
+      "category": "Villa",
+      "price": 25600,
+      "originalPrice": 32800,
       "rating": 4.4,
       "reviewsCount": 102,
       "capacity": 2,
       "available": true,
       "image": "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80",
-      "description": "A modern executive room with a work desk, fast Wi-Fi and complimentary evening coffee.",
+      "description": "A well maintained gated community villa with good ventilation, water supply and security.",
       "amenities": [
-        "Free Wi-Fi",
-        "Work Desk",
-        "Air Conditioning",
-        "Coffee Maker"
-      ]
+        "Parking",
+        "24x7 Water",
+        "Security"
+      ],
+      "agency": "City Lease Agency"
     }
   ],
-  "bookings": []
+  "bookings": [
+    {
+      "reservationId": "HB-626203-786",
+      "propertyId": "1",
+      "propertyName": "2 BHK Apartment",
+      "agency": "Grand Palace Agency",
+      "location": "Hyderabad",
+      "image": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80",
+      "userId": "VAQAJiCgo_c",
+      "userName": "teja",
+      "guestName": "teja",
+      "guestPhone": "9887765545",
+      "guestEmail": "teja@gmail.com",
+      "checkIn": "2026-12-17",
+      "checkOut": "2027-01-17",
+      "tenants": 1,
+      "months": 1,
+      "pricePerNight": 20000,
+      "totalPrice": 20000,
+      "discountPercent": 0,
+      "taxPercent": 12,
+      "paymentMethod": "Card (ending 5677)",
+      "paymentStatus": "Paid",
+      "status": "confirmed",
+      "createdAt": "2026-12-17T08:20:26.203Z",
+      "id": "PNSzMC18t8s"
+    }
+  ],
+  "session": {
+    "user": {
+      "id": "VAQAJiCgo_c",
+      "name": "teja",
+      "email": "teja@gmail.com",
+      "role": "user"
+    }
+  },
+  "saved": {
+    "favorites": [],
+    "cart": {
+      "items": [],
+      "coupon": ""
+    }
+  },
+  "$schema": "./node_modules/json-server/schema.json"
 }

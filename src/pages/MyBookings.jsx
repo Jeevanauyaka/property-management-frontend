@@ -44,7 +44,7 @@ function MyBookings() {
 
   async function cancelBooking(id) {
     const confirmCancel = window.confirm(
-      "Are you sure you want to cancel this room booking?"
+      "Are you sure you want to cancel this property booking?"
     );
 
     if (!confirmCancel) {
@@ -81,8 +81,8 @@ function MyBookings() {
         <div className="empty-icon">📦</div>
         <h1>My Bookings</h1>
         <p>You have no bookings yet.</p>
-        <Link to="/rooms" className="primary-link">
-          Find a Room
+        <Link to="/properties" className="primary-link">
+          Find a Property
         </Link>
       </div>
     );
@@ -119,19 +119,19 @@ function MyBookings() {
 
             {group.bookings.map((booking) => (
               <div className="booking-card" key={booking.id}>
-                <img src={booking.image} alt={booking.roomName} />
+                <img src={booking.image} alt={booking.propertyName} />
 
                 <div className="booking-info">
-                  <h3>{booking.roomName}</h3>
-                  <p>{booking.hotel} - {booking.location}</p>
+                  <h3>{booking.propertyName}</h3>
+                  <p>{booking.agency} - {booking.location}</p>
 
                   <p>
                     {formatDate(booking.checkIn)} to{" "}
-                    {formatDate(booking.checkOut)} ({booking.nights} nights)
+                    {formatDate(booking.checkOut)} ({booking.months} months)
                   </p>
 
-                  <p>Guests: {booking.guests}</p>
-                  <p><strong>Room price: {formatINR(booking.totalPrice)}</strong></p>
+                  <p>Tenants: {booking.tenants}</p>
+                  <p><strong>Property price: {formatINR(booking.totalPrice)}</strong></p>
 
                   <span className={`status ${booking.status}`}>
                     {booking.status}
@@ -143,7 +143,7 @@ function MyBookings() {
                     className="cancel-btn"
                     onClick={() => cancelBooking(booking.id)}
                   >
-                    Cancel Room
+                    Cancel Property
                   </button>
                 )}
               </div>

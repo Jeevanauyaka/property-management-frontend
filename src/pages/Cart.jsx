@@ -9,7 +9,7 @@ import {
   updateStay
 } from "../features/cartSlice";
 import { getUser } from "../services/auth";
-import { addDays, todayString } from "../utils/dates";
+import { addMonths, todayString } from "../utils/dates";
 import {
   COUPONS,
   TAX_PERCENT,
@@ -40,7 +40,7 @@ function Cart() {
       toast.success(`Coupon ${code} applied! You saved ${COUPONS[code]}% 🎉`);
     } else {
       dispatch(applyCoupon(""));
-      toast.error("Invalid coupon code. Try HOTEL20.");
+      toast.error("Invalid coupon code. Try HOME20.");
     }
   }
 
@@ -77,9 +77,9 @@ function Cart() {
         <div className="empty-box">
           <div className="empty-icon">🛒</div>
           <h2>Your cart is empty</h2>
-          <p>Add a few rooms to plan your trip.</p>
-          <Link to="/rooms" className="primary-link">
-            Explore Rooms
+          <p>Add a few properties to plan your trip.</p>
+          <Link to="/properties" className="primary-link">
+            Explore Properties
           </Link>
         </div>
       ) : (
@@ -87,7 +87,7 @@ function Cart() {
           <div className="cart-items">
             <div className="cart-items-top">
               <span>
-                {items.length} {items.length === 1 ? "room" : "rooms"} in your cart
+                {items.length} {items.length === 1 ? "property" : "properties"} in your cart
               </span>
 
               <button type="button" onClick={handleClearCart}>
@@ -101,15 +101,15 @@ function Cart() {
 
                 <div className="cart-item-info">
                   <h3>
-                    <Link to={`/rooms/${item.id}`}>{item.name}</Link>
+                    <Link to={`/properties/${item.id}`}>{item.name}</Link>
                   </h3>
 
-                  <p>{item.hotel} • {item.location}</p>
-                  <p>{formatINR(item.price)} per night</p>
+                  <p>{item.agency} • {item.location}</p>
+                  <p>{formatINR(item.price)} per month</p>
 
                   <div className="cart-controls">
                     <div>
-                      <label>Check-in</label>
+                      <label>Move-in</label>
                       <input
                         type="date"
                         min={todayString()}
@@ -124,7 +124,7 @@ function Cart() {
                     </div>
 
                     <div>
-                      <label>Nights</label>
+                      <label>Months</label>
                       <div className="stepper">
                         <button
                           type="button"
@@ -132,21 +132,21 @@ function Cart() {
                             dispatch(
                               updateStay({
                                 id: item.id,
-                                nights: Math.max(1, item.nights - 1)
+                                months: Math.max(1, item.months - 1)
                               })
                             )
                           }
                         >
                           -
                         </button>
-                        <span>{item.nights}</span>
+                        <span>{item.months}</span>
                         <button
                           type="button"
                           onClick={() =>
                             dispatch(
                               updateStay({
                                 id: item.id,
-                                nights: Math.min(30, item.nights + 1)
+                                months: Math.min(30, item.months + 1)
                               })
                             )
                           }
@@ -157,7 +157,7 @@ function Cart() {
                     </div>
 
                     <div>
-                      <label>Guests</label>
+                      <label>Tenants</label>
                       <div className="stepper">
                         <button
                           type="button"
@@ -165,21 +165,21 @@ function Cart() {
                             dispatch(
                               updateStay({
                                 id: item.id,
-                                guests: Math.max(1, item.guests - 1)
+                                tenants: Math.max(1, item.tenants - 1)
                               })
                             )
                           }
                         >
                           -
                         </button>
-                        <span>{item.guests}</span>
+                        <span>{item.tenants}</span>
                         <button
                           type="button"
                           onClick={() =>
                             dispatch(
                               updateStay({
                                 id: item.id,
-                                guests: Math.min(item.capacity, item.guests + 1)
+                                tenants: Math.min(item.capacity, item.tenants + 1)
                               })
                             )
                           }
@@ -191,12 +191,12 @@ function Cart() {
                   </div>
 
                   <p className="cart-dates">
-                    {item.checkIn} → {addDays(item.checkIn, item.nights)}
+                    {item.checkIn} → {addMonths(item.checkIn, item.months)}
                   </p>
                 </div>
 
                 <div className="cart-item-side">
-                  <strong>{formatINR(item.price * item.nights)}</strong>
+                  <strong>{formatINR(item.price * item.months)}</strong>
 
                   <button type="button" onClick={() => handleRemove(item)}>
                     Remove
@@ -208,7 +208,7 @@ function Cart() {
             <div className="coupon-card">
               <h4>Have a promo code?</h4>
               <p>
-                Use <strong>HOTEL20</strong> for an instant 20% discount!
+                Use <strong>HOME20</strong> for an instant 20% discount!
               </p>
 
               <form onSubmit={handleApplyCoupon}>
@@ -231,7 +231,7 @@ function Cart() {
             <h2>Price Summary</h2>
 
             <div className="summary-row">
-              <span>Room charges</span>
+              <span>Property charges</span>
               <span>{formatINR(totals.subtotal)}</span>
             </div>
 
@@ -262,7 +262,7 @@ function Cart() {
               Proceed to Checkout 🔒
             </button>
 
-            <Link to="/rooms" className="continue-link">
+            <Link to="/properties" className="continue-link">
               ← Continue Browsing
             </Link>
           </div>

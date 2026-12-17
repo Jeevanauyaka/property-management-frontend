@@ -33,7 +33,7 @@ function Navbar() {
     <header className="main-navbar">
       <div className="nav-inner">
         <Link to="/" className="nav-brand">
-          <span className="brand-icon">🏨</span>
+          <span className="brand-icon">🏢</span>
           <span className="brand-text">
             <strong>STAYEASE</strong>
             <small>HOTEL BOOKING</small>
@@ -45,8 +45,8 @@ function Navbar() {
             Home
           </Link>
 
-          <Link to="/rooms" className={isActive("/rooms")}>
-            Explore Rooms
+          <Link to="/properties" className={isActive("/properties")}>
+            Explore Properties
           </Link>
 
           <Link to="/favorites" className={isActive("/favorites")}>
@@ -69,8 +69,8 @@ function Navbar() {
           )}
 
           {admin && (
-            <Link to="/add-room" className={`admin-link ${isActive("/add-room")}`}>
-              ➕ Add Room
+            <Link to="/add-property" className={`admin-link ${isActive("/add-property")}`}>
+              ➕ Add Property
             </Link>
           )}
         </div>

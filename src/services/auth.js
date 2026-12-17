@@ -1,23 +1,28 @@
-// Small helper functions for the logged-in user (stored in localStorage)
+// Logged-in user is saved in db.json (/session) through json-server
+import api from "./api";
+
+let currentUser = null;
+
+export async function loadUser() {
+  const { data } = await api.get("/session");
+  currentUser = data.user || null;
+}
 
 export function getUser() {
-  try {
-    return JSON.parse(localStorage.getItem("user"));
-  } catch {
-    return null;
-  }
+  return currentUser;
 }
 
 export function saveUser(user) {
-  localStorage.setItem("user", JSON.stringify(user));
+  currentUser = user;
+  api.put("/session", { user });
 }
 
 export function removeUser() {
-  localStorage.removeItem("user");
+  currentUser = null;
+  api.put("/session", { user: null });
 }
 
 // true only when the logged-in user has the "admin" role
 export function isAdmin() {
-  const user = getUser();
-  return user?.role === "admin";
+  return currentUser?.role === "admin";
 }

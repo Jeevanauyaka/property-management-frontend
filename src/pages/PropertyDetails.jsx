@@ -4,13 +4,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import api from "../services/api";
 import { getUser } from "../services/auth";
-import RoomCard from "../components/RoomCard";
+import PropertyCard from "../components/PropertyCard";
 import {
   addFavorite,
   removeFavorite
 } from "../features/favoritesSlice";
 import { addToCart } from "../features/cartSlice";
-import { addDays, todayString, tomorrowString } from "../utils/dates";
+import { addMonths, todayString, tomorrowString } from "../utils/dates";
 import {
   formatINR,
   getDiscountPercent,
@@ -18,19 +18,19 @@ import {
 } from "../utils/pricing";
 import "../styles/details.css";
 
-function RoomDetails() {
+function PropertyDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const [room, setRoom] = useState(null);
+  const [property, setProperty] = useState(null);
   const [related, setRelated] = useState([]);
   const [activeTab, setActiveTab] = useState("amenities");
 
-  // Stay options chosen by the guest
+  // Lease options chosen by the tenant
   const [checkIn, setCheckIn] = useState(tomorrowString());
-  const [nights, setNights] = useState(1);
-  const [guests, setGuests] = useState(1);
+  const [months, setNights] = useState(1);
+  const [tenants, setGuests] = useState(1);
 
   const isFavorite = useSelector((state) =>
     state.favorites.items.some((item) => item.id === id)
@@ -41,13 +41,13 @@ function RoomDetails() {
   );
 
   useEffect(() => {
-    async function getRoom() {
+    async function getProperty() {
       try {
-        const response = await api.get(`/rooms/${id}`);
-        setRoom(response.data);
+        const response = await api.get(`/properties/${id}`);
+        setProperty(response.data);
 
-        // Related rooms: same city or same category
-        const all = await api.get("/rooms");
+        // Related properties: same city or same category
+        const all = await api.get("/properties");
 
         setRelated(
           all.data
@@ -61,47 +61,47 @@ function RoomDetails() {
         );
       } catch (error) {
         console.log(error);
-        toast.error("Room not found.");
-        navigate("/rooms");
+        toast.error("Property not found.");
+        navigate("/properties");
       }
     }
 
-    getRoom();
+    getProperty();
   }, [id, navigate]);
 
-  if (!room) {
+  if (!property) {
     return <h2 className="page-loading">Loading...</h2>;
   }
 
-  const originalPrice = getOriginalPrice(room);
-  const discount = getDiscountPercent(room);
+  const originalPrice = getOriginalPrice(property);
+  const discount = getDiscountPercent(property);
 
   function buildStay() {
-    return { ...room, checkIn, nights, guests };
+    return { ...property, checkIn, months, tenants };
   }
 
   function handleAddToCart() {
     if (inCart) {
-      toast.info("This room is already in your cart.");
+      toast.info("This property is already in your cart.");
       return;
     }
 
     dispatch(addToCart(buildStay()));
-    toast.success(`"${room.name}" added to Cart 🛒`);
+    toast.success(`"${property.name}" added to Cart 🛒`);
   }
 
   function handleBookNow() {
-    const stay = buildStay();
+    const lease = buildStay();
     const user = getUser();
 
     // Same page we want to open after login
     const checkoutPage = {
       pathname: "/checkout",
-      state: { directItem: stay }
+      state: { directItem: lease }
     };
 
     if (!user) {
-      toast.warning("Please log in to book this room.");
+      toast.warning("Please log in to book this property.");
       navigate("/login", { state: { from: checkoutPage } });
       return;
     }
@@ -111,10 +111,10 @@ function RoomDetails() {
 
   function handleFavorite() {
     if (isFavorite) {
-      dispatch(removeFavorite(room.id));
+      dispatch(removeFavorite(property.id));
       toast.info("Removed from Favorites");
     } else {
-      dispatch(addFavorite(room));
+      dispatch(addFavorite(property));
       toast.success("Added to Favorites ❤️");
     }
   }
@@ -122,56 +122,56 @@ function RoomDetails() {
   return (
     <div className="details-page">
       <div className="breadcrumbs">
-        <Link to="/">Home</Link> / <Link to="/rooms">Rooms</Link> /{" "}
-        <span>{room.name}</span>
+        <Link to="/">Home</Link> / <Link to="/properties">Properties</Link> /{" "}
+        <span>{property.name}</span>
       </div>
 
       <div className="details-card">
         <div className="details-image">
-          <img src={room.image} alt={room.name} />
+          <img src={property.image} alt={property.name} />
 
-          {room.badge && <span className="room-badge">{room.badge}</span>}
+          {property.badge && <span className="property-badge">{property.badge}</span>}
           {discount > 0 && (
-            <span className="room-discount">-{discount}% OFF</span>
+            <span className="property-discount">-{discount}% OFF</span>
           )}
         </div>
 
         <div className="details-content">
           <div className="details-top">
-            <span className="details-hotel">{room.hotel}</span>
+            <span className="details-agency">{property.agency}</span>
             <span className="details-rating">
-              ⭐ {room.rating} ({room.reviewsCount || 48} reviews)
+              ⭐ {property.rating} ({property.reviewsCount || 48} reviews)
             </span>
           </div>
 
-          <h1>{room.name}</h1>
+          <h1>{property.name}</h1>
 
           <p className="details-location">
-            📍 {room.location} • {room.category} • 👥 Up to {room.capacity} guests
+            📍 {property.location} • {property.category} • 👥 Up to {property.capacity} tenants
           </p>
 
           <div className="details-price">
-            <span className="final">{formatINR(room.price)}</span>
-            {originalPrice > room.price && (
+            <span className="final">{formatINR(property.price)}</span>
+            {originalPrice > property.price && (
               <span className="old">{formatINR(originalPrice)}</span>
             )}
-            <span className="per-night">/ night</span>
+            <span className="per-month">/ month</span>
             <small>+ 12% GST at checkout</small>
           </div>
 
-          <p className={room.available ? "status-ok" : "status-no"}>
-            {room.available
+          <p className={property.available ? "status-ok" : "status-no"}>
+            {property.available
               ? "● Available for booking"
               : "● Currently not available"}
           </p>
 
-          <p className="details-desc">{room.description}</p>
+          <p className="details-desc">{property.description}</p>
 
-          {room.available && (
+          {property.available && (
             <>
-              <div className="stay-picker">
+              <div className="lease-picker">
                 <div>
-                  <label>Check-in Date</label>
+                  <label>Move-in Date</label>
                   <input
                     type="date"
                     min={todayString()}
@@ -181,18 +181,18 @@ function RoomDetails() {
                 </div>
 
                 <div>
-                  <label>Nights</label>
+                  <label>Months</label>
                   <div className="stepper">
                     <button
                       type="button"
-                      onClick={() => setNights(Math.max(1, nights - 1))}
+                      onClick={() => setNights(Math.max(1, months - 1))}
                     >
                       -
                     </button>
-                    <span>{nights}</span>
+                    <span>{months}</span>
                     <button
                       type="button"
-                      onClick={() => setNights(Math.min(30, nights + 1))}
+                      onClick={() => setNights(Math.min(30, months + 1))}
                     >
                       +
                     </button>
@@ -200,19 +200,19 @@ function RoomDetails() {
                 </div>
 
                 <div>
-                  <label>Guests</label>
+                  <label>Tenants</label>
                   <div className="stepper">
                     <button
                       type="button"
-                      onClick={() => setGuests(Math.max(1, guests - 1))}
+                      onClick={() => setGuests(Math.max(1, tenants - 1))}
                     >
                       -
                     </button>
-                    <span>{guests}</span>
+                    <span>{tenants}</span>
                     <button
                       type="button"
                       onClick={() =>
-                        setGuests(Math.min(room.capacity, guests + 1))
+                        setGuests(Math.min(property.capacity, tenants + 1))
                       }
                     >
                       +
@@ -221,15 +221,15 @@ function RoomDetails() {
                 </div>
               </div>
 
-              <p className="stay-summary">
-                Check-out: <strong>{addDays(checkIn, nights)}</strong> • Room
-                total: <strong>{formatINR(room.price * nights)}</strong>
+              <p className="lease-summary">
+                Move-out: <strong>{addMonths(checkIn, months)}</strong> • Property
+                total: <strong>{formatINR(property.price * months)}</strong>
               </p>
             </>
           )}
 
           <div className="details-actions">
-            {room.available && (
+            {property.available && (
               <>
                 <button className="cta-cart" onClick={handleAddToCart}>
                   {inCart ? "✓ In Cart" : "🛒 Add to Cart"}
@@ -258,7 +258,7 @@ function RoomDetails() {
                 className={activeTab === "policies" ? "active" : ""}
                 onClick={() => setActiveTab("policies")}
               >
-                Hotel Policies
+                Agency Policies
               </button>
               <button
                 className={activeTab === "cancel" ? "active" : ""}
@@ -271,7 +271,7 @@ function RoomDetails() {
             <div className="tabs-body">
               {activeTab === "amenities" && (
                 <ul>
-                  {room.amenities.map((item, index) => (
+                  {property.amenities.map((item, index) => (
                     <li key={index}>✔ {item}</li>
                   ))}
                 </ul>
@@ -279,17 +279,17 @@ function RoomDetails() {
 
               {activeTab === "policies" && (
                 <ul>
-                  <li>Check-in from 12:00 PM, check-out until 11:00 AM</li>
-                  <li>A valid photo ID is required at check-in</li>
-                  <li>Maximum {room.capacity} guests are allowed in this room</li>
-                  <li>Smoking is not allowed inside the rooms</li>
+                  <li>Move-in from 12:00 PM, move-out until 11:00 AM</li>
+                  <li>A valid photo ID is required at move-in</li>
+                  <li>Maximum {property.capacity} tenants are allowed in this property</li>
+                  <li>Smoking is not allowed inside the properties</li>
                 </ul>
               )}
 
               {activeTab === "cancel" && (
                 <ul>
                   <li>Cancel any time from the My Bookings page</li>
-                  <li>Cancelled dates become available for other guests</li>
+                  <li>Cancelled dates become available for other tenants</li>
                   <li>Refunds for online payments reach you in 5-7 working days</li>
                 </ul>
               )}
@@ -302,9 +302,9 @@ function RoomDetails() {
         <section className="related-section">
           <h2>You May Also Like</h2>
 
-          <div className="rooms-grid">
+          <div className="properties-grid">
             {related.map((item) => (
-              <RoomCard key={item.id} room={item} />
+              <PropertyCard key={item.id} property={item} />
             ))}
           </div>
         </section>
@@ -313,4 +313,4 @@ function RoomDetails() {
   );
 }
 
-export default RoomDetails;
+export default PropertyDetails;

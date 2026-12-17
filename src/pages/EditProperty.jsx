@@ -4,13 +4,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import api from "../services/api";
 import { toast } from "react-toastify";
 
-function EditRoom() {
+function EditProperty() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const [room, setRoom] = useState({
+  const [property, setProperty] = useState({
     name: "",
-    hotel: "",
+    agency: "",
     location: "",
     category: "",
     price: "",
@@ -24,21 +24,21 @@ function EditRoom() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getRoom();
+    getProperty();
   }, [id]);
 
-  async function getRoom() {
+  async function getProperty() {
     try {
-      const response = await api.get(`/rooms/${id}`);
+      const response = await api.get(`/properties/${id}`);
 
-      setRoom({
+      setProperty({
         ...response.data,
         amenities: response.data.amenities.join(", ")
       });
     } catch (error) {
-      console.log("Error fetching room:", error);
-      toast.error("Room not found.");
-      navigate("/rooms");
+      console.log("Error fetching property:", error);
+      toast.error("Property not found.");
+      navigate("/properties");
     } finally {
       setLoading(false);
     }
@@ -47,8 +47,8 @@ function EditRoom() {
   function handleChange(e) {
     const { name, value } = e.target;
 
-    setRoom({
-      ...room,
+    setProperty({
+      ...property,
       [name]: value
     });
   }
@@ -57,49 +57,49 @@ function EditRoom() {
     e.preventDefault();
 
     try {
-      const updatedRoom = {
-        ...room,
-        price: Number(room.price),
-        rating: Number(room.rating),
-        capacity: Number(room.capacity),
-        amenities: room.amenities
+      const updatedProperty = {
+        ...property,
+        price: Number(property.price),
+        rating: Number(property.rating),
+        capacity: Number(property.capacity),
+        amenities: property.amenities
           .split(",")
           .map((item) => item.trim())
           .filter(Boolean)
       };
 
-      await api.put(`/rooms/${id}`, updatedRoom);
+      await api.put(`/properties/${id}`, updatedProperty);
 
-      toast.success("Room updated successfully!");
+      toast.success("Property updated successfully!");
 
-      navigate("/rooms");
+      navigate("/properties");
     } catch (error) {
-      console.log("Error updating room:", error);
-      toast.error("Unable to update room.");
+      console.log("Error updating property:", error);
+      toast.error("Unable to update property.");
     }
   }
 
   if (loading) {
-    return <h2>Loading room...</h2>;
+    return <h2>Loading property...</h2>;
   }
 
   return (
     <div className="form-container">
-      <h1>Edit Room</h1>
+      <h1>Edit Property</h1>
 
       <form onSubmit={handleSubmit}>
         <input
           name="name"
-          placeholder="Room Name"
-          value={room.name}
+          placeholder="Property Name"
+          value={property.name}
           onChange={handleChange}
           required
         />
 
         <input
-          name="hotel"
-          placeholder="Hotel Name"
-          value={room.hotel}
+          name="agency"
+          placeholder="Agency Name"
+          value={property.agency}
           onChange={handleChange}
           required
         />
@@ -107,7 +107,7 @@ function EditRoom() {
         <input
           name="location"
           placeholder="Location"
-          value={room.location}
+          value={property.location}
           onChange={handleChange}
           required
         />
@@ -115,7 +115,7 @@ function EditRoom() {
         <input
           name="category"
           placeholder="Category"
-          value={room.category}
+          value={property.category}
           onChange={handleChange}
           required
         />
@@ -123,9 +123,9 @@ function EditRoom() {
         <input
           type="number"
           name="price"
-          placeholder="Price per night"
+          placeholder="Price per month"
           min="1"
-          value={room.price}
+          value={property.price}
           onChange={handleChange}
           required
         />
@@ -137,7 +137,7 @@ function EditRoom() {
           min="0"
           max="5"
           step="0.1"
-          value={room.rating}
+          value={property.rating}
           onChange={handleChange}
           required
         />
@@ -145,15 +145,15 @@ function EditRoom() {
         <input
           name="image"
           placeholder="Image URL"
-          value={room.image}
+          value={property.image}
           onChange={handleChange}
           required
         />
 
         <textarea
           name="description"
-          placeholder="Room Description"
-          value={room.description}
+          placeholder="Property Description"
+          value={property.description}
           onChange={handleChange}
           required
         />
@@ -161,9 +161,9 @@ function EditRoom() {
         <input
           type="number"
           name="capacity"
-          placeholder="Guest Capacity"
+          placeholder="Tenant Capacity"
           min="1"
-          value={room.capacity}
+          value={property.capacity}
           onChange={handleChange}
           required
         />
@@ -171,17 +171,17 @@ function EditRoom() {
         <input
           name="amenities"
           placeholder="Amenities (Wi-Fi, AC, TV)"
-          value={room.amenities}
+          value={property.amenities}
           onChange={handleChange}
           required
         />
 
         <button type="submit">
-          Update Room
+          Update Property
         </button>
       </form>
     </div>
   );
 }
 
-export default EditRoom;
+export default EditProperty;

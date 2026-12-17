@@ -1,16 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-// Load saved favorites when the app starts
-function loadFavorites() {
-  try {
-    return JSON.parse(localStorage.getItem("favorites")) || [];
-  } catch {
-    return [];
-  }
-}
-
 const initialState = {
-  items: loadFavorites()
+  items: []
 };
 
 const favoritesSlice = createSlice({
@@ -33,6 +24,10 @@ const favoritesSlice = createSlice({
       );
     },
 
+    setFavorites: (state, action) => {
+      state.items = action.payload;
+    },
+
     clearFavorites: (state) => {
       state.items = [];
     }
@@ -42,6 +37,7 @@ const favoritesSlice = createSlice({
 export const {
   addFavorite,
   removeFavorite,
+  setFavorites,
   clearFavorites
 } = favoritesSlice.actions;
 

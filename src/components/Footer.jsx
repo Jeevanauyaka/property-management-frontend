@@ -6,7 +6,7 @@ function Footer() {
   function handleSubscribe(e) {
     e.preventDefault();
 
-    toast.success("Thank you for subscribing! Use coupon HOTEL20 for 20% off.");
+    toast.success("Thank you for subscribing! Use coupon HOME20 for 20% off.");
     e.target.reset();
   }
 
@@ -33,7 +33,7 @@ function Footer() {
           <span>🔒</span>
           <div>
             <h4>Secure Payments</h4>
-            <p>Cards, UPI, Net Banking or Pay at Hotel</p>
+            <p>Cards, UPI, Net Banking or Pay at Agency</p>
           </div>
         </div>
 
@@ -48,9 +48,9 @@ function Footer() {
 
       <div className="footer-main">
         <div className="footer-col">
-          <h2>StayEase</h2>
+          <h2>PropEase</h2>
           <p>
-            Discover comfortable rooms, premium suites and great deals in
+            Discover comfortable properties, premium houses and great deals in
             your favourite cities. Book in seconds and travel with peace
             of mind.
           </p>
@@ -60,7 +60,7 @@ function Footer() {
           <h3>Quick Links</h3>
           <ul>
             <li><Link to="/">Home</Link></li>
-            <li><Link to="/rooms">All Rooms</Link></li>
+            <li><Link to="/properties">All Properties</Link></li>
             <li><Link to="/favorites">My Favorites</Link></li>
             <li><Link to="/cart">Booking Cart</Link></li>
             <li><Link to="/my-bookings">My Bookings</Link></li>
@@ -68,11 +68,11 @@ function Footer() {
         </div>
 
         <div className="footer-col">
-          <h3>Room Types</h3>
+          <h3>Property Types</h3>
           <ul>
-            <li><Link to="/rooms?category=Standard">Standard Rooms</Link></li>
-            <li><Link to="/rooms?category=Deluxe">Deluxe Rooms</Link></li>
-            <li><Link to="/rooms?category=Suite">Luxury Suites</Link></li>
+            <li><Link to="/properties?category=Apartment">Apartment Properties</Link></li>
+            <li><Link to="/properties?category=Villa">Villa Properties</Link></li>
+            <li><Link to="/properties?category=House">Luxury Houses</Link></li>
           </ul>
         </div>
 
@@ -92,14 +92,14 @@ function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} StayEase. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} PropEase. All rights reserved.</p>
 
         <div className="pay-badges">
           <span>💳 Visa</span>
           <span>💳 Mastercard</span>
           <span>⚡ UPI</span>
           <span>🏦 Net Banking</span>
-          <span>🏨 Pay at Hotel</span>
+          <span>🏢 Pay at Agency</span>
         </div>
       </div>
     </footer>

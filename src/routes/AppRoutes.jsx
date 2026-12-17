@@ -1,14 +1,14 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 
 import Home from "../pages/Home";
-import Rooms from "../pages/Rooms";
-import RoomDetails from "../pages/RoomDetails";
-import AddRoom from "../pages/AddRoom";
-import EditRoom from "../pages/EditRoom";
+import Properties from "../pages/Properties";
+import PropertyDetails from "../pages/PropertyDetails";
+import AddProperty from "../pages/AddProperty";
+import EditProperty from "../pages/EditProperty";
 import Register from "../pages/Register";
 import Login from "../pages/Login";
 import Favorites from "../pages/Favorites";
-import BookRoom from "../pages/BookRoom";
+import BookProperty from "../pages/BookProperty";
 import MyBookings from "../pages/MyBookings";
 import Cart from "../pages/Cart";
 import Checkout from "../pages/Checkout";
@@ -17,18 +17,18 @@ import AdminDashboard from "../pages/AdminDashboard";
 import ProtectedRoute from "./ProtectedRoute";
 
 function AppRoutes() {
-  // A new key re-creates the Rooms page when /rooms?category=... changes
+  // A new key re-creates the Properties page when /properties?category=... changes
   const { search } = useLocation();
 
   return (
     <Routes>
       <Route path="/" element={<Home />} />
 
-      <Route path="/rooms" element={<Rooms key={search} />} />
+      <Route path="/properties" element={<Properties key={search} />} />
 
       <Route
-        path="/rooms/:id"
-        element={<RoomDetails />}
+        path="/properties/:id"
+        element={<PropertyDetails />}
       />
 
       <Route path="/register" element={<Register />} />
@@ -50,19 +50,19 @@ function AppRoutes() {
       />
 
       <Route
-        path="/add-room"
+        path="/add-property"
         element={
           <ProtectedRoute adminOnly={true}>
-            <AddRoom />
+            <AddProperty />
           </ProtectedRoute>
         }
       />
 
       <Route
-        path="/edit-room/:id"
+        path="/edit-property/:id"
         element={
           <ProtectedRoute adminOnly={true}>
-            <EditRoom />
+            <EditProperty />
           </ProtectedRoute>
         }
       />
@@ -72,7 +72,7 @@ function AppRoutes() {
         path="/book/:id"
         element={
           <ProtectedRoute>
-            <BookRoom />
+            <BookProperty />
           </ProtectedRoute>
         }
       />

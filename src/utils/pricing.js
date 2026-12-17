@@ -4,7 +4,7 @@ export const TAX_PERCENT = 12;
 
 // Valid coupon codes and their discount percentage
 export const COUPONS = {
-  HOTEL20: 20
+  HOME20: 20
 };
 
 // "₹ 7,500"
@@ -12,24 +12,24 @@ export function formatINR(amount) {
   return "₹" + Number(amount || 0).toLocaleString("en-IN");
 }
 
-// If a room has no originalPrice, we show a 35% higher "old" price
-export function getOriginalPrice(room) {
-  return room.originalPrice || Math.round(room.price * 1.35);
+// If a property has no originalPrice, we show a 35% higher "old" price
+export function getOriginalPrice(property) {
+  return property.originalPrice || Math.round(property.price * 1.35);
 }
 
-export function getDiscountPercent(room) {
-  const original = getOriginalPrice(room);
+export function getDiscountPercent(property) {
+  const original = getOriginalPrice(property);
 
   return Math.max(
     0,
-    Math.round(((original - room.price) / original) * 100)
+    Math.round(((original - property.price) / original) * 100)
   );
 }
 
-// items: [{ price, nights }]   (price = price per night)
+// items: [{ price, months }]   (price = price per month)
 export function calculateTotals(items, discountPercent = 0) {
   const subtotal = items.reduce(
-    (sum, item) => sum + item.price * item.nights,
+    (sum, item) => sum + item.price * item.months,
     0
   );
 
@@ -73,11 +73,11 @@ export function getReservationTotals(group) {
     return { subtotal: total, discount: 0, tax: 0, total };
   }
 
-  // Cancelled rooms are not charged
+  // Cancelled properties are not charged
   const active = group.bookings.filter((b) => b.status !== "cancelled");
 
   return calculateTotals(
-    active.map((b) => ({ price: b.pricePerNight, nights: b.nights })),
+    active.map((b) => ({ price: b.pricePerNight, months: b.months })),
     first.discountPercent || 0
   );
 }

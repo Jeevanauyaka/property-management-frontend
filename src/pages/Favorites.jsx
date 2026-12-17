@@ -17,22 +17,22 @@ function Favorites() {
 
   const favorites = useSelector((state) => state.favorites.items);
 
-  function handleMoveToCart(room) {
-    dispatch(addToCart(room));
-    dispatch(removeFavorite(room.id));
-    toast.success(`"${room.name}" moved to your Cart 🛒`);
+  function handleMoveToCart(property) {
+    dispatch(addToCart(property));
+    dispatch(removeFavorite(property.id));
+    toast.success(`"${property.name}" moved to your Cart 🛒`);
   }
 
-  function handleBookNow(room) {
+  function handleBookNow(property) {
     const checkoutPage = {
       pathname: "/checkout",
       state: {
-        directItem: { ...room, checkIn: tomorrowString(), nights: 1, guests: 1 }
+        directItem: { ...property, checkIn: tomorrowString(), months: 1, tenants: 1 }
       }
     };
 
     if (!getUser()) {
-      toast.warning("Please log in to book this room.");
+      toast.warning("Please log in to book this property.");
       navigate("/login", { state: { from: checkoutPage } });
       return;
     }
@@ -40,9 +40,9 @@ function Favorites() {
     navigate(checkoutPage.pathname, { state: checkoutPage.state });
   }
 
-  function handleRemove(room) {
-    dispatch(removeFavorite(room.id));
-    toast.info(`"${room.name}" removed from Favorites`);
+  function handleRemove(property) {
+    dispatch(removeFavorite(property.id));
+    toast.info(`"${property.name}" removed from Favorites`);
   }
 
   if (favorites.length === 0) {
@@ -50,9 +50,9 @@ function Favorites() {
       <div className="empty-box">
         <div className="empty-icon">💖</div>
         <h1>Your Favorites</h1>
-        <p>Tap the heart on any room to save it here for later.</p>
-        <Link to="/rooms" className="primary-link">
-          Explore Rooms
+        <p>Tap the heart on any property to save it here for later.</p>
+        <Link to="/properties" className="primary-link">
+          Explore Properties
         </Link>
       </div>
     );
@@ -75,43 +75,43 @@ function Favorites() {
         </button>
       </div>
 
-      <div className="rooms-grid">
-        {favorites.map((room) => (
-          <div key={room.id} className="room-card">
-            <div className="room-media">
-              <Link to={`/rooms/${room.id}`}>
-                <img src={room.image} alt={room.name} />
+      <div className="properties-grid">
+        {favorites.map((property) => (
+          <div key={property.id} className="property-card">
+            <div className="property-media">
+              <Link to={`/properties/${property.id}`}>
+                <img src={property.image} alt={property.name} />
               </Link>
 
               <button
                 type="button"
                 className="heart-btn"
-                onClick={() => handleRemove(room)}
+                onClick={() => handleRemove(property)}
                 title="Remove from Favorites"
               >
                 ✕
               </button>
             </div>
 
-            <div className="room-body">
-              <span className="room-hotel">{room.hotel}</span>
+            <div className="property-body">
+              <span className="property-agency">{property.agency}</span>
 
-              <h3 className="room-title">
-                <Link to={`/rooms/${room.id}`}>{room.name}</Link>
+              <h3 className="property-title">
+                <Link to={`/properties/${property.id}`}>{property.name}</Link>
               </h3>
 
-              <p className="room-info">📍 {room.location} • {room.category}</p>
+              <p className="property-info">📍 {property.location} • {property.category}</p>
 
-              <div className="room-price-row">
-                <span className="room-price">{formatINR(room.price)}</span>
-                <span className="room-night">/ night</span>
+              <div className="property-price-row">
+                <span className="property-price">{formatINR(property.price)}</span>
+                <span className="property-month">/ month</span>
               </div>
 
-              <div className="room-actions">
+              <div className="property-actions">
                 <button
                   type="button"
                   className="btn-cart"
-                  onClick={() => handleMoveToCart(room)}
+                  onClick={() => handleMoveToCart(property)}
                 >
                   🛒 Move to Cart
                 </button>
@@ -119,7 +119,7 @@ function Favorites() {
                 <button
                   type="button"
                   className="btn-book"
-                  onClick={() => handleBookNow(room)}
+                  onClick={() => handleBookNow(property)}
                 >
                   ⚡ Book Now
                 </button>

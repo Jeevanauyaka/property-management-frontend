@@ -4,12 +4,12 @@ import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { toast } from "react-toastify";
 
-function AddRoom() {
+function AddProperty() {
   const navigate = useNavigate();
 
-  const [room, setRoom] = useState({
+  const [property, setProperty] = useState({
     name: "",
-    hotel: "",
+    agency: "",
     location: "",
     category: "",
     price: "",
@@ -24,8 +24,8 @@ function AddRoom() {
   function handleChange(e) {
     const { name, value } = e.target;
 
-    setRoom({
-      ...room,
+    setProperty({
+      ...property,
       [name]: value
     });
   }
@@ -34,45 +34,45 @@ function AddRoom() {
     e.preventDefault();
 
     try {
-      const newRoom = {
-        ...room,
-        price: Number(room.price),
-        rating: Number(room.rating),
-        capacity: Number(room.capacity),
-        amenities: room.amenities
+      const newProperty = {
+        ...property,
+        price: Number(property.price),
+        rating: Number(property.rating),
+        capacity: Number(property.capacity),
+        amenities: property.amenities
           .split(",")
           .map((item) => item.trim())
           .filter(Boolean)
       };
 
-      await api.post("/rooms", newRoom);
+      await api.post("/properties", newProperty);
 
-      toast.success("Room added successfully!");
+      toast.success("Property added successfully!");
 
-      navigate("/rooms");
+      navigate("/properties");
     } catch (error) {
-      console.log("Error adding room:", error);
-      toast.error("Unable to add room.");
+      console.log("Error adding property:", error);
+      toast.error("Unable to add property.");
     }
   }
 
   return (
     <div className="form-container">
-      <h1>Add New Room</h1>
+      <h1>Add New Property</h1>
 
       <form onSubmit={handleSubmit}>
         <input
           name="name"
-          placeholder="Room Name"
-          value={room.name}
+          placeholder="Property Name"
+          value={property.name}
           onChange={handleChange}
           required
         />
 
         <input
-          name="hotel"
-          placeholder="Hotel Name"
-          value={room.hotel}
+          name="agency"
+          placeholder="Agency Name"
+          value={property.agency}
           onChange={handleChange}
           required
         />
@@ -80,7 +80,7 @@ function AddRoom() {
         <input
           name="location"
           placeholder="Location"
-          value={room.location}
+          value={property.location}
           onChange={handleChange}
           required
         />
@@ -88,7 +88,7 @@ function AddRoom() {
         <input
           name="category"
           placeholder="Category"
-          value={room.category}
+          value={property.category}
           onChange={handleChange}
           required
         />
@@ -96,9 +96,9 @@ function AddRoom() {
         <input
           type="number"
           name="price"
-          placeholder="Price per night"
+          placeholder="Price per month"
           min="1"
-          value={room.price}
+          value={property.price}
           onChange={handleChange}
           required
         />
@@ -110,7 +110,7 @@ function AddRoom() {
           min="0"
           max="5"
           step="0.1"
-          value={room.rating}
+          value={property.rating}
           onChange={handleChange}
           required
         />
@@ -118,15 +118,15 @@ function AddRoom() {
         <input
           name="image"
           placeholder="Image URL"
-          value={room.image}
+          value={property.image}
           onChange={handleChange}
           required
         />
 
         <textarea
           name="description"
-          placeholder="Room Description"
-          value={room.description}
+          placeholder="Property Description"
+          value={property.description}
           onChange={handleChange}
           required
         />
@@ -134,9 +134,9 @@ function AddRoom() {
         <input
           type="number"
           name="capacity"
-          placeholder="Guest Capacity"
+          placeholder="Tenant Capacity"
           min="1"
-          value={room.capacity}
+          value={property.capacity}
           onChange={handleChange}
           required
         />
@@ -144,17 +144,17 @@ function AddRoom() {
         <input
           name="amenities"
           placeholder="Amenities (Wi-Fi, AC, TV)"
-          value={room.amenities}
+          value={property.amenities}
           onChange={handleChange}
           required
         />
 
         <button type="submit">
-          Add Room
+          Add Property
         </button>
       </form>
     </div>
   );
 }
 
-export default AddRoom;
+export default AddProperty;

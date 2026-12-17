@@ -3,15 +3,15 @@ import { Link, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../services/api";
 import { isAdmin } from "../services/auth";
-import RoomCard from "../components/RoomCard";
+import PropertyCard from "../components/PropertyCard";
 import "../styles/catalog.css";
 
-function Rooms() {
-  // Footer / Home links open this page like /rooms?category=Suite
+function Properties() {
+  // Footer / Home links open this page like /properties?category=House
   // (AppRoutes gives this page a new key when the URL changes)
   const [searchParams] = useSearchParams();
 
-  const [rooms, setRooms] = useState([]);
+  const [properties, setProperties] = useState([]);
 
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState(
@@ -25,22 +25,22 @@ function Rooms() {
   const [sortBy, setSortBy] = useState("default");
 
   useEffect(() => {
-    async function getRooms() {
+    async function getProperties() {
       try {
-        const response = await api.get("/rooms");
-        setRooms(response.data);
+        const response = await api.get("/properties");
+        setProperties(response.data);
       } catch (error) {
-        console.log("Error fetching rooms:", error);
-        toast.error("Unable to load rooms. Is JSON Server running?");
+        console.log("Error fetching properties:", error);
+        toast.error("Unable to load properties. Is JSON Server running?");
       }
     }
 
-    getRooms();
+    getProperties();
   }, []);
 
-  async function deleteRoom(id) {
+  async function deleteProperty(id) {
     const confirmDelete = window.confirm(
-      "Are you sure you want to delete this room?"
+      "Are you sure you want to delete this property?"
     );
 
     if (!confirmDelete) {
@@ -48,45 +48,45 @@ function Rooms() {
     }
 
     try {
-      await api.delete(`/rooms/${id}`);
+      await api.delete(`/properties/${id}`);
 
-      setRooms((previousRooms) =>
-        previousRooms.filter((room) => room.id !== id)
+      setProperties((previousProperties) =>
+        previousProperties.filter((property) => property.id !== id)
       );
 
-      toast.success("Room deleted successfully!");
+      toast.success("Property deleted successfully!");
     } catch (error) {
-      console.log("Error deleting room:", error);
-      toast.error("Unable to delete room.");
+      console.log("Error deleting property:", error);
+      toast.error("Unable to delete property.");
     }
   }
 
   // Dropdown options and category pills are created from the real data
-  const locations = [...new Set(rooms.map((room) => room.location))];
+  const locations = [...new Set(properties.map((property) => property.location))];
   const categories = [
     "All",
-    ...new Set(rooms.map((room) => room.category))
+    ...new Set(properties.map((property) => property.category))
   ];
 
   // Step 1: Search + Filters
-  const filteredRooms = rooms.filter((room) => {
-    const text = `${room.name} ${room.hotel} ${room.location} ${room.category}`.toLowerCase();
+  const filteredProperties = properties.filter((property) => {
+    const text = `${property.name} ${property.agency} ${property.location} ${property.category}`.toLowerCase();
 
     const matchesSearch = text.includes(search.trim().toLowerCase());
 
     const matchesLocation =
-      location === "All" || room.location === location;
+      location === "All" || property.location === location;
 
     const matchesCategory =
-      category === "All" || room.category === category;
+      category === "All" || property.category === category;
 
     const matchesBudget =
       budget === "All" ||
-      (budget === "Low" && room.price < 2000) ||
-      (budget === "Medium" && room.price >= 2000 && room.price <= 4000) ||
-      (budget === "High" && room.price > 4000);
+      (budget === "Low" && property.price < 16000) ||
+      (budget === "Medium" && property.price >= 16000 && property.price <= 32000) ||
+      (budget === "High" && property.price > 32000);
 
-    const matchesAvailability = !availableOnly || room.available;
+    const matchesAvailability = !availableOnly || property.available;
 
     return (
       matchesSearch &&
@@ -99,11 +99,11 @@ function Rooms() {
 
   // Step 2: Sorting (filter() already gave us a new array)
   if (sortBy === "priceLow") {
-    filteredRooms.sort((a, b) => a.price - b.price);
+    filteredProperties.sort((a, b) => a.price - b.price);
   } else if (sortBy === "priceHigh") {
-    filteredRooms.sort((a, b) => b.price - a.price);
+    filteredProperties.sort((a, b) => b.price - a.price);
   } else if (sortBy === "rating") {
-    filteredRooms.sort((a, b) => b.rating - a.rating);
+    filteredProperties.sort((a, b) => b.rating - a.rating);
   }
 
   const hasFilters =
@@ -128,13 +128,13 @@ function Rooms() {
       <div className="catalog-hero">
         <div>
           <span className="subtag">Curated Stays</span>
-          <h1>Find Your Perfect Room</h1>
-          <p>Compare hotels, suites and deals across your favourite cities.</p>
+          <h1>Find Your Perfect Property</h1>
+          <p>Compare agencies, houses and deals across your favourite cities.</p>
         </div>
 
         {isAdmin() && (
-          <Link to="/add-room" className="admin-cta">
-            + Add New Room
+          <Link to="/add-property" className="admin-cta">
+            + Add New Property
           </Link>
         )}
       </div>
@@ -157,7 +157,7 @@ function Rooms() {
           <span>🔍</span>
           <input
             type="text"
-            placeholder="Search by room, hotel or city..."
+            placeholder="Search by property, agency or city..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -183,9 +183,9 @@ function Rooms() {
           onChange={(e) => setBudget(e.target.value)}
         >
           <option value="All">Any Budget</option>
-          <option value="Low">Below ₹2,000</option>
-          <option value="Medium">₹2,000 - ₹4,000</option>
-          <option value="High">Above ₹4,000 (Luxury)</option>
+          <option value="Low">Below ₹16,000</option>
+          <option value="Medium">₹16,000 - ₹32,000</option>
+          <option value="High">Above ₹32,000 (Luxury)</option>
         </select>
 
         <select
@@ -210,7 +210,7 @@ function Rooms() {
 
       <div className="results-bar">
         <span>
-          Showing <strong>{filteredRooms.length}</strong> of {rooms.length} rooms
+          Showing <strong>{filteredProperties.length}</strong> of {properties.length} properties
           {category !== "All" && ` in ${category}`}
         </span>
 
@@ -221,22 +221,22 @@ function Rooms() {
         )}
       </div>
 
-      {filteredRooms.length === 0 ? (
+      {filteredProperties.length === 0 ? (
         <div className="empty-box">
           <div className="empty-icon">🔍</div>
-          <h3>No rooms found</h3>
-          <p>We could not find any room matching your filters.</p>
+          <h3>No properties found</h3>
+          <p>We could not find any property matching your filters.</p>
           <button type="button" onClick={clearFilters}>
             Clear Filters &amp; Show All
           </button>
         </div>
       ) : (
-        <div className="rooms-grid">
-          {filteredRooms.map((room) => (
-            <RoomCard
-              key={room.id}
-              room={room}
-              onDelete={deleteRoom}
+        <div className="properties-grid">
+          {filteredProperties.map((property) => (
+            <PropertyCard
+              key={property.id}
+              property={property}
+              onDelete={deleteProperty}
             />
           ))}
         </div>
@@ -245,4 +245,4 @@ function Rooms() {
   );
 }
 
-export default Rooms;
+export default Properties;

@@ -5,10 +5,10 @@ import { getUser, isAdmin } from "../services/auth";
 
 function AccessDenied() {
   useEffect(() => {
-    toast.error("Access denied: only admins can manage rooms.");
+    toast.error("Access denied: only admins can manage properties.");
   }, []);
 
-  return <Navigate to="/rooms" replace />;
+  return <Navigate to="/properties" replace />;
 }
 
 function ProtectedRoute({ children, adminOnly = false }) {

@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
-import RoomCard from "../components/RoomCard";
+import PropertyCard from "../components/PropertyCard";
 import "../styles/home.css";
 
 const categories = [
   {
-    name: "Standard",
+    name: "Apartment",
     tagline: "Simple, clean and affordable",
     image: "https://images.unsplash.com/photo-1631049421450-348ccd7f8949?auto=format&fit=crop&w=600&q=80"
   },
   {
-    name: "Deluxe",
+    name: "Villa",
     tagline: "Extra space and comfort",
     image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&q=80"
   },
   {
-    name: "Suite",
+    name: "House",
     tagline: "Premium luxury stays",
     image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80"
   }
@@ -29,16 +29,16 @@ function Home() {
   useEffect(() => {
     async function getTrending() {
       try {
-        const response = await api.get("/rooms");
+        const response = await api.get("/properties");
 
-        // Top 4 rooms by rating
+        // Top 4 properties by rating
         const top = [...response.data]
           .sort((a, b) => b.rating - a.rating)
           .slice(0, 4);
 
         setTrending(top);
       } catch (error) {
-        console.log("Error fetching rooms:", error);
+        console.log("Error fetching properties:", error);
       }
     }
 
@@ -48,47 +48,47 @@ function Home() {
   return (
     <div className="home-page">
       <div className="announcement-bar">
-        ✨ <strong>Limited Offer:</strong> Use code <code>HOTEL20</code> in
-        your cart for 20% OFF your stay
+        ✨ <strong>Limited Offer:</strong> Use code <code>HOME20</code> in
+        your cart for 20% OFF your lease
       </div>
 
       <section className="hero-banner">
         <span className="hero-tag">🔥 Winter Holiday Deals Are Live</span>
 
         <h1>
-          Comfort In Every Stay, <br />
+          Comfort In Every Lease, <br />
           <span>Memories In Every Trip</span>
         </h1>
 
         <p>
-          Explore handpicked hotels, deluxe rooms and luxury suites.
+          Explore handpicked agencies, deluxe properties and luxury houses.
           Compare prices, save your favourites and book in seconds.
         </p>
 
         <div className="hero-buttons">
-          <Link to="/rooms" className="hero-primary">
-            Explore Rooms 🏨
+          <Link to="/properties" className="hero-primary">
+            Explore Properties 🏢
           </Link>
 
           <button
             type="button"
             className="hero-secondary"
-            onClick={() => navigate("/rooms?category=Suite")}
+            onClick={() => navigate("/properties?category=House")}
           >
-            View Luxury Suites →
+            View Luxury Houses →
           </button>
         </div>
 
         <div className="hero-stats">
-          <div><strong>500+</strong><span>Hotels</span></div>
+          <div><strong>500+</strong><span>Agencies</span></div>
           <div><strong>50+</strong><span>Cities</span></div>
-          <div><strong>4.8 ⭐</strong><span>Guest Rating</span></div>
+          <div><strong>4.8 ⭐</strong><span>Tenant Rating</span></div>
         </div>
       </section>
 
       <section className="home-section">
         <div className="section-head">
-          <span className="subtag">Room Types</span>
+          <span className="subtag">Property Types</span>
           <h2>Browse By Category</h2>
         </div>
 
@@ -97,7 +97,7 @@ function Home() {
             <div
               key={item.name}
               className="category-card"
-              onClick={() => navigate(`/rooms?category=${item.name}`)}
+              onClick={() => navigate(`/properties?category=${item.name}`)}
             >
               <img src={item.image} alt={item.name} />
 
@@ -114,28 +114,28 @@ function Home() {
       <section className="home-section">
         <div className="section-head row">
           <div>
-            <span className="subtag">Guest Favourites</span>
-            <h2>Top Rated Rooms</h2>
+            <span className="subtag">Tenant Favourites</span>
+            <h2>Top Rated Properties</h2>
           </div>
 
-          <Link to="/rooms" className="view-all">
-            View All Rooms →
+          <Link to="/properties" className="view-all">
+            View All Properties →
           </Link>
         </div>
 
-        <div className="rooms-grid">
-          {trending.map((room) => (
-            <RoomCard key={room.id} room={room} />
+        <div className="properties-grid">
+          {trending.map((property) => (
+            <PropertyCard key={property.id} property={property} />
           ))}
         </div>
       </section>
 
       <section className="promo-banner">
         <span className="promo-tag">EXCLUSIVE OFFER</span>
-        <h2>Flat 20% OFF On Your Next Stay</h2>
-        <p>Add rooms to your cart and apply this code before checkout:</p>
-        <div className="coupon-box">HOTEL20</div>
-        <Link to="/rooms" className="promo-btn">
+        <h2>Flat 20% OFF On Your Next Lease</h2>
+        <p>Add properties to your cart and apply this code before checkout:</p>
+        <div className="coupon-box">HOME20</div>
+        <Link to="/properties" className="promo-btn">
           Claim Your Discount
         </Link>
       </section>
@@ -148,9 +148,9 @@ function Home() {
 
         <div className="perks-grid">
           <div className="perk-box">
-            <div>🏨</div>
-            <h3>Verified Hotels</h3>
-            <p>Every hotel is checked for quality, cleanliness and safety.</p>
+            <div>🏢</div>
+            <h3>Verified Agencies</h3>
+            <p>Every agency is checked for quality, cleanliness and safety.</p>
           </div>
 
           <div className="perk-box">
@@ -182,7 +182,7 @@ function Home() {
         <div className="testimonials">
           <div className="testimonial">
             <div>⭐⭐⭐⭐⭐</div>
-            <p>"Spotless room, great view and a super smooth booking process."</p>
+            <p>"Spotless property, great view and a super smooth booking process."</p>
             <h4>Aanya • Mumbai</h4>
           </div>
 
